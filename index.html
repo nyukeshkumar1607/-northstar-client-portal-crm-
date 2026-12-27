@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Northstar Client Portal CRM demo">
+  <title>Northstar | Client Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div id="toast" class="toast" role="status"></div>
+
+  <main id="loginView" class="login-view">
+    <section class="login-art">
+      <div class="brand brand-light"><span class="brand-mark">N</span><span>NORTHSTAR</span></div>
+      <div class="art-copy">
+        <span class="eyebrow">YOUR WORKSPACE, CONNECTED</span>
+        <h1>Great work<br>moves forward.</h1>
+        <p>One calm, clear place to manage projects, updates and your client relationships.</p>
+      </div>
+      <div class="art-footer">A better way to work together.</div>
+    </section>
+    <section class="login-panel">
+      <form id="loginForm" class="login-card">
+        <div class="brand brand-dark"><span class="brand-mark">N</span><span>NORTHSTAR</span></div>
+        <span class="eyebrow">WELCOME BACK</span>
+        <h2>Sign in to your portal</h2>
+        <p class="muted">Enter your details to access your workspace.</p>
+        <label for="loginEmail">Email address</label>
+        <input id="loginEmail" type="email" autocomplete="username" value="alex@northstar.demo" required>
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter any password" required>
+        <button class="btn btn-primary btn-wide" type="submit">Sign in <i data-lucide="arrow-right"></i></button>
+        <div class="demo-hint"><strong>Demo access</strong><br>Client: alex@northstar.demo<br>Admin: admin@northstar.demo<br><small>For this frontend demo, any password works.</small></div>
+      </form>
+    </section>
+  </main>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="brand brand-light"><span class="brand-mark">N</span><span>NORTHSTAR</span></div>
+        <button id="closeSidebar" class="icon-btn mobile-only" aria-label="Close menu"><i data-lucide="x"></i></button>
+      </div>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-page="dashboard"><i data-lucide="layout-dashboard"></i> Overview</button>
+        <button class="nav-item" data-page="projects"><i data-lucide="folder-kanban"></i> Projects <span class="nav-count">4</span></button>
+        <button class="nav-item" data-page="tickets"><i data-lucide="life-buoy"></i> Support requests</button>
+        <button class="nav-item" data-page="documents"><i data-lucide="files"></i> Documents</button>
+        <button class="nav-item" data-page="invoices"><i data-lucide="receipt"></i> Invoices</button>
+        <button class="nav-item" data-page="messages"><i data-lucide="messages-square"></i> Messages <span class="unread-dot"></span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="workspace-label">PREFERENCES</div>
+        <button class="nav-item" id="themeToggle"><i data-lucide="moon"></i> Dark mode</button>
+        <button class="nav-item" data-page="profile"><i data-lucide="user-round"></i> My profile</button>
+        <div class="sidebar-user">
+          <div class="avatar" id="sidebarAvatar">AC</div>
+          <div class="user-meta"><strong id="sidebarName">Alex Carter</strong><small id="sidebarRole">Client account</small></div>
+          <button id="logoutBtn" class="icon-btn" title="Sign out" aria-label="Sign out"><i data-lucide="log-out"></i></button>
+        </div>
+      </div>
+    </aside>
+
+    <section class="main-area">
+      <header class="topbar">
+        <button id="openSidebar" class="icon-btn mobile-only" aria-label="Open menu"><i data-lucide="menu"></i></button>
+        <div class="breadcrumb"><span>Workspace</span><i data-lucide="chevron-right"></i><strong id="pageCrumb">Overview</strong></div>
+        <div class="topbar-actions">
+          <span class="date-label" id="todayLabel"></span>
+          <button class="icon-btn notification-btn" id="notificationBtn" aria-label="Notifications"><i data-lucide="bell"></i><span></span></button>
+          <div class="avatar avatar-small" id="topAvatar">AC</div>
+        </div>
+      </header>
+      <div id="pageContent" class="page-content"></div>
+    </section>
+  </div>
+
+  <dialog id="modal" class="modal">
+    <div class="modal-head"><div><span class="eyebrow" id="modalEyebrow">WORKSPACE</span><h3 id="modalTitle">New item</h3></div><button class="icon-btn" id="modalClose" aria-label="Close"><i data-lucide="x"></i></button></div>
+    <form id="modalForm" class="modal-body"></form>
+  </dialog>
+</body>
+</html>
